@@ -128,8 +128,8 @@ Syntax-highlighting CSS is generated at build time by Hugo's `css.ChromaStyles`.
 `layouts/_partials/helpers/date.html` renders three variants: `long`, `short`, and `month`.
 Resolution order is site/language `params.dateFormat`, then `data/dateFormats.yaml`, then Hugo's
 localized tokens. `data/dateFormats.yaml` holds month-year formats for languages where the default
-month-first order is wrong (CJK and Vietnamese) and natural wording for Spanish/Portuguese. Use
-valid Hugo locales (`zh-Hans`, `zh-Hant`; `zh-CN` falls back to English).
+month-first order is wrong (Japanese, Korean, and Vietnamese) and natural wording for Spanish/Portuguese. Use
+valid Hugo locales.
 
 ### Gallery / lightbox: render-time detection → conditional JS
 
@@ -167,9 +167,9 @@ the optional Apple touch icon are configured under `params.pwa`.
 
 ### i18n, RTL, and extension points
 
-- UI strings live in `i18n/*.toml` (13 languages); use `{{ i18n "key" }}` in templates, never
+- UI strings live in `i18n/*.toml` (12 languages); use `{{ i18n "key" }}` in templates, never
   hardcode display text. Content is multilingual via `.<lang>.md` filename suffixes.
-- `exampleSite` ships `en` + `zh-hans`; `defaultContentLanguageInSubdir: false`.
+- `exampleSite` ships `en` + `ja`; `defaultContentLanguageInSubdir: false`.
 - `<html dir>` and the manifest `dir` follow `language.direction`. Use logical CSS properties
   (`inset-inline-*`, `margin-inline-*`, `padding-inline-*`) for direction-sensitive rules and add
   the `icon-directional` class to mirrored chevrons/arrows.

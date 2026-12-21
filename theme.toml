@@ -1,9 +1,9 @@
 name = "Hugo Narrow"
 license = "AGPL-3.0"
-licenselink = "https://github.com/tom2almighty/hugo-narrow/blob/main/LICENSE"
+licenselink = "https://github.com/k42um/hugo-narrow/blob/main/LICENSE"
 description = "A modern, clean, and minimal Hugo theme built with Tailwind CSS 4.0. Support custom themes, dark mode, and responsive design."
-homepage = "https://github.com/tom2almighty/hugo-narrow"
-demosite = "https://tom2almighty.github.io/hugo-narrow/"
+homepage = "https://github.com/k42um/hugo-narrow"
+demosite = "https://k42um.github.io/hugo-narrow/"
 tags = [
   "blog",
   "personal",
@@ -40,8 +40,8 @@ browser_support = [
 
 
 [author]
-name = "tom2almighty"
-homepage = "https://github.com/tom2almighty"
+name = "k42um"
+homepage = "https://github.com/k42um"
 
 [[dependencies]]
 name = "Tailwind CSS"

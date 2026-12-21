@@ -2,12 +2,6 @@
 # Keys are normalized locale tags; the primary language tag is used as a
 # fallback (for example, ko-KR resolves to ko).
 
-zh-hans:
-  month: "2006年1月"
-zh-hant:
-  month: "2006年1月"
-zh:
-  month: "2006年1月"
 ja:
   month: "2006年1月"
 ko:

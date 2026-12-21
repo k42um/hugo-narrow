@@ -15,7 +15,7 @@
     <script>{{ $themeInit.Content | safeJS }}</script>
 	</head>
 
-	{{- $contentWidth := .Site.Params.contentWidth | default `56rem` -}}
+	{{- $contentWidth := .Site.Params.contentWidth | default `62rem` -}}
 	{{- $backdropBlur := .Site.Params.backdropBlur | default 12 -}}
 	{{- $grainSize := .Site.Params.grainSize | default 0 -}}
 	{{- $pageStyle := printf `--content-width-base: %s; --backdrop-blur-base: %vpx; --grain-size-base: %v;` $contentWidth $backdropBlur $grainSize -}}
@@ -28,6 +28,7 @@
 
 
 		<div id="page-container" {{ printf `style="%s"` $pageStyle | safeHTMLAttr }}>
+			{{ partial "ui/dock.html" . }}
 			{{ partial "features/announcement.html" . }}
 			{{- if and (not .IsHome) (ne .Kind "404") -}}
 				{{ partial "navigation/context-bar.html" . }}
@@ -44,7 +45,6 @@
 		</div>
 
 		{{ partial "navigation/nav-popover.html" . }}
-		{{ partial "ui/dock.html" . }}
 		{{ partial "ui/toc.html" . }}
 		{{ if (partial "config/search.html" .).enabled }}
 			{{ partial "ui/search-modal.html" . }}

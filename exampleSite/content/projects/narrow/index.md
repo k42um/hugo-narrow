@@ -9,7 +9,7 @@ featured: true
 tags:
   - Hugo
   - Tailwind CSS
-link: "https://github.com/tom2almighty/hugo-narrow"
+link: "https://github.com/k42um/hugo-narrow"
 ---
 
 ## Project Overview
@@ -74,5 +74,5 @@ Planned improvements include:
 
 ## Get Started
 
-Visit the [documentation](https://hugo-narrow-docs.vercel.app/) to learn how to use Hugo Narrow for your next project!
+Visit the [documentation](https://github.com/k42um/hugo-narrow#development-environment) to learn how to use Hugo Narrow for your next project!
 

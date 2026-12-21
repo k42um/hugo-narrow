@@ -33,7 +33,7 @@ author:
   avatar: "/images/avatar.svg"
   social:
     - name: "GitHub"
-      url: "https://github.com/username"
+      url: "https://github.com/k42um"
       icon: "github"
     - name: "X"
       url: "https://x.com/username"
@@ -49,7 +49,7 @@ search:
 
 # The centered content column. Users can adjust it at runtime with the
 # appearance panel slider (40-90rem); the value is stored in localStorage.
-contentWidth: "56rem"
+contentWidth: "62rem"
 # Responsive image variants. Widths are derived from contentWidth, so no
 # per-image breakpoints are needed.
 image:
@@ -88,10 +88,10 @@ comments:
   enabled: false
   provider: "giscus"
   giscus:
-    repo: "tom2almighty/hugo-narrow-giscus"
-    repoId: "R_kgDOO2gwLg"
+    repo: "k42um/hugo-narrow"
+    repoId: ""
     category: "General"
-    categoryId: "DIC_kwDOO2gwLs4CrEaf"
+    categoryId: ""
     mapping: "pathname"
     strict: "0"
     reactionsEnabled: "1"

@@ -1,7 +1,6 @@
 /**
  * Native popover ARIA state, nav popover, and series popover behavior.
  */
-import { SIDE_DOCK_QUERY } from "./layout.js";
 
 function initPopoverState() {
   document.querySelectorAll("[popovertarget]").forEach((button) => {
@@ -24,12 +23,6 @@ function initNavPopover() {
 
   popover.addEventListener("click", (event) => {
     if (event.target.closest("a[href]")) popover.hidePopover();
-  });
-
-  const placementQuery = window.matchMedia(SIDE_DOCK_QUERY);
-
-  placementQuery.addEventListener("change", () => {
-    if (popover.matches(":popover-open")) popover.hidePopover();
   });
 }
 

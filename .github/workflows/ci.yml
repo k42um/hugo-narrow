@@ -6,7 +6,6 @@ on:
       - main
     paths-ignore:
       - "README.md"
-      - "README.zh-Hans.md"
       - "AGENTS.md"
       - "LICENSE"
       - ".gitignore"
@@ -15,7 +14,6 @@ on:
       - main
     paths-ignore:
       - "README.md"
-      - "README.zh-Hans.md"
       - "AGENTS.md"
       - "LICENSE"
       - ".gitignore"

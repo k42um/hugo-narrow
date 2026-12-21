@@ -12,9 +12,9 @@ links:
     url: "https://tailwindcss.com"
     description: "CSS framework"
   - name: "GitHub"
-    url: "https://github.com"
+    url: "https://github.com/k42um"
     icon: "https://github.com/fluidicon.png"
-    description: "The world's largest code hosting platform. "
+    description: "Projects by k42um"
   
 
 ---

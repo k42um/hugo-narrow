@@ -40,7 +40,7 @@
    two separate boxes. */
 #context-bar {
   position: sticky;
-  top: calc(env(safe-area-inset-top) + 0.75rem);
+  top: var(--dock-offset);
   z-index: 30;
   display: flex;
   flex-direction: column;
@@ -376,18 +376,62 @@
   transition: width 0.1s linear;
 }
 
-/* Dock: floating capsule bound to the page surface token. */
+/* Top navigation */
 #dock {
-  position: fixed;
-  z-index: 50;
-  bottom: calc(env(safe-area-inset-bottom) + 1rem);
-  left: 50%;
-  transform: translateX(-50%);
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: 39; /* Keep the page grain above the navigation. */
+  container-type: inline-size;
 }
 
 .dock-shell {
-  @apply surface-chrome shadow-md flex items-center gap-1 rounded-full border p-1.5;
-  border-color: var(--border);
+  @apply flex items-center;
+  height: var(--dock-size);
+  padding-inline: min(3cqi, var(--page-gutter));
+}
+
+#dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  @apply surface-chrome;
+  opacity: var(--dock-opacity, 0);
+}
+
+.dock-links {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: clamp(0.25rem, 1cqi, 0.625rem);
+  margin-inline: 0.375rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+
+.dock-links::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-links .dock-item {
+  @apply w-auto rounded-md px-3 text-sm font-medium whitespace-nowrap;
+}
+
+#dock-menu {
+  anchor-name: --nav-anchor;
+}
+
+body:not(:has(#comments)) #dock-comments,
+.dock-item[hidden] {
+  display: none;
+}
+
+@container (width < 38rem) {
+  .dock-divider { display: none; }
+  .dock-shell > .dock-item { width: min(10cqi, 2.75rem); }
+  .dock-links .dock-item { padding-inline: 0.5rem; }
 }
 
 .dock-item {
@@ -423,151 +467,38 @@
   @apply surface-popover;
 }
 
-#dock-menu {
-  anchor-name: --nav-anchor;
-}
-
-#appearance-panel {
-  left: 50%;
-  right: auto;
-  top: auto;
-  bottom: calc(env(safe-area-inset-bottom) + var(--dock-size) + 1.5rem);
-  max-height: calc(100dvh - env(safe-area-inset-bottom) - var(--dock-size) - 3rem);
-  transform: translateX(-50%);
-}
-
 #language-toggle {
   anchor-name: --language-anchor;
 }
 
-#language-panel {
-  top: 50%;
-  right: auto;
-  bottom: auto;
-  left: 50%;
-  width: min(18rem, calc(100vw - 2rem));
-  transform: translate(-50%, -50%);
-}
-
-@supports (position-anchor: --language-anchor) {
-  #language-panel {
-    position-anchor: --language-anchor;
-    top: anchor(bottom);
-    right: auto;
-    left: anchor(left);
-    margin-top: 0.5rem;
-    transform: none;
-    position-try-fallbacks: flip-block, flip-inline;
-  }
-}
-
-.nav-popover {
+#language-panel, .nav-popover {
   position: fixed;
-  top: auto;
-  right: auto;
-  bottom: calc(env(safe-area-inset-bottom) + var(--dock-size) + 1.5rem);
-  left: 50%;
-  width: min(19rem, calc(100vw - 2rem));
+  inset: auto;
+  top: var(--dock-offset);
   margin: 0;
-  transform: translateX(-50%);
+  max-height: calc(100dvh - var(--dock-offset) - 1rem);
+  overflow-y: auto;
   @apply surface-popover;
 }
 
-/* Floating side capsule: wide landscape viewport. */
-/* Keep in sync with SIDE_DOCK_QUERY in assets/js/layout.js. */
-@media (min-aspect-ratio: 4/3) and (min-width: 75rem) {
-  body {
-    padding-bottom: 0;
-  }
+#language-panel {
+  inset-inline-end: 0.5rem;
+  min-width: 9rem;
+}
 
-  #dock {
-    top: 50%;
-    right: calc(env(safe-area-inset-right) + 1rem);
-    bottom: auto;
-    left: auto;
-    transform: translateY(-50%);
-  }
+.nav-popover {
+  inset-inline-start: 0.5rem;
+  width: min(19rem, calc(100vw - 1rem));
+}
 
-  .dock-shell {
-    flex-direction: column;
-    border-radius: 9999px;
-    padding: 0.375rem;
-  }
-
-  .dock-divider {
-    width: 1.25rem;
-    height: 1px;
-  }
-
-  .dock-item {
-    max-height: 2.5rem;
-    overflow: hidden;
-    transition:
-      height 0.18s ease,
-      max-height 0.18s ease,
-      opacity 0.18s ease,
-      padding 0.18s ease,
-      margin 0.18s ease,
-      visibility 0.18s ease;
-  }
-
-  .dock-divider {
-    max-height: 1px;
-    transition:
-      height 0.18s ease,
-      max-height 0.18s ease,
-      opacity 0.18s ease;
-  }
-
-  #dock[data-collapsed="true"] .dock-item:not(#dock-menu) {
-    height: 0;
-    max-height: 0;
-    margin-block: 0;
-    padding-block: 0;
-    border-width: 0;
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  #dock[data-collapsed="true"] .dock-divider {
-    height: 0;
-    max-height: 0;
-    opacity: 0;
-  }
-
-  #dock[data-collapsed="true"] .dock-shell {
-    gap: 0;
-    padding: 0;
-    border-radius: 9999px;
-  }
-  #appearance-panel {
-    left: auto;
-    right: calc(env(safe-area-inset-right) + var(--dock-size) + 1.5rem);
-    top: 1rem;
-    bottom: auto;
-    max-height: calc(100dvh - 2rem);
-    transform: none;
-  }
-
+@supports (position-anchor: --nav-anchor) {
   .nav-popover {
-    left: auto;
-    right: calc(env(safe-area-inset-right) + var(--dock-size) + 1.5rem);
-    top: auto;
-    bottom: 0.75rem;
-    transform: none;
-    width: 19rem;
-    max-height: 80dvh;
+    position-anchor: --nav-anchor;
+    inset-inline-start: anchor(start);
   }
-
-  @supports (position-anchor: --nav-anchor) {
-    .nav-popover {
-      position-anchor: --nav-anchor;
-      right: anchor(left);
-      bottom: anchor(bottom);
-      margin-inline-end: 0.5rem;
-      position-try-fallbacks: flip-block, flip-inline;
-    }
+  #language-panel {
+    position-anchor: --language-anchor;
+    inset-inline-end: anchor(end);
   }
 }
 
@@ -580,7 +511,7 @@
 #series-popover {
   position: fixed;
   pointer-events: auto;
-  top: calc(env(safe-area-inset-top) + 1rem);
+  top: var(--dock-offset);
   right: calc(env(safe-area-inset-right) + 0.5rem);
   left: auto;
   width: min(22rem, calc(100vw - 2rem));
@@ -627,7 +558,7 @@
 .site-tip {
   position: fixed;
   z-index: 45;
-  top: calc(env(safe-area-inset-top) + 1rem);
+  top: var(--dock-offset);
   right: calc(env(safe-area-inset-right) + 1rem);
   bottom: auto;
   left: auto;
@@ -647,12 +578,12 @@
 
 /* On pages with a context bar, drop below it instead of covering the crumbs. */
 .site-tip--below-context {
-  top: calc(env(safe-area-inset-top) + 4.5rem);
+  top: calc(var(--dock-offset) + 3.5rem);
 }
 
 /* Series pages have a second context-bar row; drop below it too. */
 body:has(.series-bar) .site-tip--below-context {
-  top: calc(env(safe-area-inset-top) + 8rem);
+  top: calc(var(--dock-offset) + 7rem);
 }
 
 .site-tip::after {

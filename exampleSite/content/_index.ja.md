@@ -1,19 +1,19 @@
 ---
-title: "首页"
 date: 2025-12-31
+title: "ホーム"
 author:
   name: "Hugo Narrow"
-  title: "简洁的 Hugo 主题"
-  description: "专注于内容和用户体验。"
+  title: "シンプルで読みやすい Hugo テーマ"
+  description: "文章の読みやすさと使いやすさを大切にしています。"
   avatar: "/images/avatar.svg"
   social:
     - name: "GitHub"
-      url: "https://github.com/tom2almighty/hugo-narrow"
+      url: "https://github.com/k42um/hugo-narrow"
       icon: "github"
     - name: "X"
       url: "https://x.com/username"
       icon: "x"
-    - name: "邮箱"
+    - name: "メール"
       url: "mailto:hello@example.com"
       icon: "email"
 ---

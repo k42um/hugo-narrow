@@ -95,12 +95,12 @@ Display a link card with a website icon:
 Embed Bilibili videos:
 
 ```markdown
-{{</* bilibili BV号 */>}}
-{{</* bilibili AV号 分P号 */>}}
+{{</* bilibili BV_ID */>}}
+{{</* bilibili AV_ID PART_NUMBER */>}}
 ```
 
 ### Tencent Video
 
 ```markdown
-{{</* tencent 视频ID */>}}
+{{</* tencent VIDEO_ID */>}}
 ```
