@@ -1,0 +1,14 @@
+{{- $url := urls.Parse . -}}
+{{- $host := strings.TrimSuffix "." (lower $url.Hostname) -}}
+{{- $icon := "external-link" -}}
+{{- if eq $url.Scheme "mailto" -}}
+	{{- $icon = "email" -}}
+{{- else if $host -}}
+	{{- range $domain, $name := hugo.Data.linkIcons -}}
+		{{- if or (eq $host $domain) (hasSuffix $host (printf ".%s" $domain)) -}}
+			{{- $icon = $name -}}
+			{{- break -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+{{- return $icon -}}

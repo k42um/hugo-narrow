@@ -1,0 +1,19 @@
+# Match each domain and its subdomains to an icon in assets/icons/.
+github.com: github
+x.com: x
+twitter.com: x
+youtube.com: youtube
+youtu.be: youtube
+youtube-nocookie.com: youtube
+linkedin.com: linkedin
+lnkd.in: linkedin
+bsky.app: bluesky
+mastodon.social: mastodon
+mastodon.online: mastodon
+mstdn.jp: mastodon
+pawoo.net: mastodon
+t.me: telegram
+telegram.me: telegram
+telegram.org: telegram
+wechat.com: wechat
+weixin.qq.com: wechat
