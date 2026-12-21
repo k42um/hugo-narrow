@@ -1,0 +1,31 @@
+{{/* Keep words and closing Japanese punctuation together. Split oversized words. */}}
+{{ $lines := slice }}
+{{ $line := "" }}
+{{ $used := 0 }}
+{{ range findRE "[「『（【]?(?:[[:alnum:]]+(?:['’][[:alnum:]]+)*|.)[、。！？）」』】ーゃゅょっァィゥェォ.,!?]*" .text }}
+	{{ $token := . }}
+	{{ $w := partial "og/width.html" (merge $ (dict "text" .)) }}
+	{{ if and $line (gt (add $used $w) $.limit) }}
+		{{ $lines = $lines | append (strings.TrimSpace $line) }}
+		{{ $line = "" }}
+		{{ $used = 0 }}
+		{{ if gt (len $lines) $.max }}{{ break }}{{ end }}
+	{{ end }}
+	{{ if gt $w $.limit }}
+		{{ range split $token "" }}
+			{{ $cw := add (int (index $.widths . | default 1000)) $.track }}
+			{{ if gt (add $used $cw) $.limit }}
+				{{ $lines = $lines | append $line }}
+				{{ $line = "" }}
+				{{ $used = 0 }}
+			{{ end }}
+			{{ $line = print $line . }}
+			{{ $used = add $used $cw }}
+		{{ end }}
+	{{ else if or $line (ne . " ") }}
+		{{ $used = add $used $w }}
+		{{ $line = print $line $token }}
+	{{ end }}
+{{ end }}
+{{ if $line }}{{ $lines = $lines | append (strings.TrimSpace $line) }}{{ end }}
+{{ return $lines }}

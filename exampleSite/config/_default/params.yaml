@@ -5,6 +5,15 @@ shortName: "Hugo Narrow" # PWA
 images:
   - "/images/og-default.avif"
 
+# Auto-generated social previews. Use an image under assets/ for a custom icon.
+ogImage:
+  enabled: true
+  style: frame
+  color: original
+  sections: [posts, projects]
+  preferCover: false
+  icon: ""
+
 # PWA manifest
 pwa:
   backgroundColor: "#ffffff"

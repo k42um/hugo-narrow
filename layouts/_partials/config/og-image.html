@@ -1,0 +1,16 @@
+{{/* Resolve site and page options before selecting an image. */}}
+{{ $opts := dict "enabled" true "style" "frame" "color" "original" "sections" site.MainSections "prefercover" false "icon" "" }}
+{{ range slice site.Params.ogimage .Params.ogimage }}
+	{{ if reflect.IsMap . }}
+		{{ $opts = merge $opts . }}
+	{{ else if ne . nil }}
+		{{ $opts = merge $opts (dict "enabled" .) }}
+	{{ end }}
+{{ end }}
+{{ if not (in (slice "frame" "minimal" "geometric" "browser" "wave" "sticker") $opts.style) }}
+	{{ $opts = merge $opts (dict "style" "frame") }}
+{{ end }}
+{{ if not (in (slice "original" "blue" "mint" "orange" "berry" "mono") $opts.color) }}
+	{{ $opts = merge $opts (dict "color" "original") }}
+{{ end }}
+{{ return $opts }}

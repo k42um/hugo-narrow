@@ -1,0 +1,67 @@
+{{/* All coordinates are in pixels on the 1200 × 630 canvas. */}}
+{{ $style := .style }}
+{{ $home := .home }}
+{{ $minimal := eq $style "minimal" }}
+{{ $browser := eq $style "browser" }}
+{{ $sticker := eq $style "sticker" }}
+{{ $wave := eq $style "wave" }}
+{{ $center := and $home (or $browser (eq $style "frame")) }}
+{{ $fonts := partialCached "og/fonts.html" "fonts" }}
+{{ $x := index (dict "frame" 120 "minimal" (cond $home 96 72) "geometric" 72 "browser" 148 "wave" 72 "sticker" 180) $style }}
+{{ $width := index (dict "frame" 984 "minimal" (cond $home 720 1056) "geometric" 732 "browser" 904 "wave" 650 "sticker" 748) $style }}
+{{ $ink := index (dict "frame" "#172137" "minimal" "#172137" "geometric" "#221f24" "browser" "#172137" "wave" "#231787" "sticker" "#261630") $style }}
+{{ $muted := index (dict "frame" "#55637a" "minimal" "#55637a" "geometric" "#474044" "browser" "#55637a" "wave" "#393189" "sticker" "#54415c") $style }}
+{{ if ne .color "original" }}
+	{{ $ink = index (dict "blue" "#182962" "mint" "#103f40" "orange" "#552417" "berry" "#50183e" "mono" "#151515") .color }}
+	{{ $muted = $ink }}
+	{{ if $wave }}
+		{{ $muted = index (dict "blue" "#4b5885" "mint" "#45696a" "orange" "#7a5447" "berry" "#774a68" "mono" "#484848") .color }}
+	{{ end }}
+{{ end }}
+{{ $track := cond $home (cond $wave -75 -60) -35 }}
+{{ $spec := dict "widths" $fonts.heading "track" $track "width" $width "balance" true }}
+{{ $sizes := cond $home (slice 96 80 68 56 48) (slice 64 55 48 42) }}
+{{ $title := partial "og/fit.html" (merge $spec (dict "text" .title "max" (cond $home 2 3) "sizes" $sizes)) }}
+{{ $size := $title.size }}
+{{ if and $home (eq (len $title.lines) 2) (gt $size 68) }}
+	{{ $size = 68 }}
+{{ else if and (not $home) (eq (len $title.lines) 3) (gt $size 48) }}
+	{{ $size = cond (gt $width 800) 55 48 }}
+	{{ $title = partial "og/fit.html" (merge $spec (dict "text" .title "max" 3 "sizes" (slice $size))) }}
+{{ end }}
+{{ $ds := cond (or $wave $sticker) 26 28 }}
+{{ $cap := cond (and $browser (eq (len $title.lines) 3)) 1 2 }}
+{{ $body := dict "widths" $fonts.body "track" 0 "width" $width "text" .description "sizes" (slice $ds) "max" $cap }}
+{{ $lines := (partial "og/fit.html" $body).lines }}
+{{ $line := int (math.Round (mul $size (cond (or $minimal (eq $style "frame")) 1.35 (cond $browser 1.2 1.22)))) }}
+{{ $dl := int (math.Round (mul $ds 1.55)) }}
+{{ $gap := cond $lines (cond $browser 18 24) 0 }}
+{{ $brand := cond $home (cond $minimal 0 126) (index (dict "frame" 98 "minimal" 144 "geometric" 91 "browser" 79 "wave" 91 "sticker" 79) $style) }}
+{{ $height := add $brand (mul (len $title.lines) $line) $gap (mul $dl (len $lines)) }}
+{{ $top := sub (cond $browser 339 (cond $minimal 309 315)) (div $height 2) }}
+{{ $y := add $top (cond $minimal 0 $brand) }}
+
+{{/* Minimal places the brand below the article or beside the site title. */}}
+{{ $filters := partial "og/brand.html" (dict "card" . "center" $center "x" $x "top" $top "height" $height "spec" $spec "fonts" $fonts "width" $width "ink" $ink "muted" $muted) }}
+{{ range $text := $title.lines }}
+	{{ $left := $x }}
+	{{ if $center }}
+		{{ $left = sub 600 (div (mul $size (partial "og/width.html" (merge $spec (dict "text" $text)))) 2000) }}
+	{{ end }}
+	{{ $baseline := add $y (div $line 2) (div (mul $size (cond $home 36 35)) 100) }}
+	{{ $filters = $filters | append (partial "og/heading.html" (dict "text" $text "size" $size "fonts" $fonts "baseline" $baseline "x" $left "track" $track "color" $ink)) }}
+	{{ $y = add $y $line }}
+{{ end }}
+{{ $y = add $y $gap }}
+{{ range $text := $lines }}
+	{{ $left := $x }}
+	{{ if $center }}
+		{{ $left = sub 600 (div (mul $ds (partial "og/width.html" (merge $body (dict "text" $text)))) 2000) }}
+	{{ end }}
+	{{ $filters = $filters | append (images.Text $text (dict "font" $fonts.biz "color" $muted "size" $ds "x" $left "y" (add $y (div (sub $dl $ds) 2)))) }}
+	{{ $y = add $y $dl }}
+{{ end }}
+{{ $layer := (resources.Get "og/layer.png").Filter $filters }}
+{{ if $sticker }}{{ $layer = $layer.Process "r2" }}{{ end }}
+{{ $bg := resources.Get (printf "og/backgrounds/%s/%s.png" $style .color) }}
+{{ return $bg.Filter (images.Overlay $layer (div (sub 1200 $layer.Width) 2) (div (sub 630 $layer.Height) 2)) }}

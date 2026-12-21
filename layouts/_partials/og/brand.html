@@ -1,0 +1,39 @@
+{{ $home := .card.home }}
+{{ $minimal := eq .card.style "minimal" }}
+{{ $mx := cond .center 546 .x }}
+{{ $my := .top }}
+{{ $fonts := .fonts }}
+{{ $width := .width }}
+{{ $ink := .ink }}
+{{ $muted := .muted }}
+{{ $track := .spec.track }}
+{{ $spec := .spec }}
+{{ $iconSize := cond $home 108 56 }}
+{{ $filters := slice }}
+{{ if $minimal }}
+	{{ if $home }}
+		{{ $mx = 924 }}{{ $my = 219 }}{{ $iconSize = 180 }}
+	{{ else }}
+		{{ $mx = 91 }}
+		{{ $my = sub (add .top .height) 56 }}
+		{{ $filters = $filters | append (images.Overlay (resources.Get "og/rule.png") 72 (sub $my 32)) }}
+		{{ $host := (urls.Parse site.BaseURL).Host }}
+		{{ with $host }}
+			{{ $hostSpec := dict "widths" $fonts.body "track" 0 "text" . "width" 400 "sizes" (slice 26 22) "max" 1 }}
+			{{ $domain := partial "og/fit.html" $hostSpec }}
+			{{ $text := index $domain.lines 0 }}
+			{{ $w := partial "og/width.html" (merge $hostSpec (dict "text" $text)) }}
+			{{ $filters = $filters | append (images.Text $text (dict "font" $fonts.biz "color" $muted "size" $domain.size "x" (sub 1109 (div (mul $w $domain.size) 1000)) "y" (add $my 15))) }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+{{ $icon := partialCached "og/icon.html" (merge .card (dict "size" $iconSize "fonts" $fonts)) .card.icon .card.style .card.color $iconSize site.Title }}
+{{ $filters = $filters | append (images.Overlay $icon $mx $my) }}
+{{ if not $home }}
+	{{ $name := partial "og/fit.html" (merge $spec (dict "text" site.Title "width" (cond $minimal 520 (sub $width 70)) "sizes" (slice 31 27) "max" 1)) }}
+	{{ with $name.lines }}
+		{{ $filters = $filters | append (partial "og/heading.html" (dict "text" (index . 0) "size" $name.size "fonts" $fonts "baseline" (add $my 39) "x" (add $mx 69) "track" $track "color" $ink)) }}
+	{{ end }}
+{{ end }}
+
+{{ return $filters }}

@@ -1,0 +1,39 @@
+{{/* Shared Hugo Open Graph and Twitter card hook. Preserve explicit page images. */}}
+{{ $images := slice }}
+{{ $paths := .Params.images }}
+{{ $resources := .Resources.ByType "image" }}
+{{ if not $paths }}
+	{{ $opts := partial "config/og-image.html" . }}
+	{{ if $opts.enabled }}
+		{{ if and $opts.prefercover .Params.cover }}
+			{{ $paths = slice .Params.cover }}
+		{{ else }}
+			{{ $article := and .IsPage (in $opts.sections .Section) }}
+			{{ $title := cond $article .Title site.Title }}
+			{{ $desc := site.Params.description | default "" }}
+			{{ if $article }}{{ $desc = .Description }}{{ end }}
+			{{ $card := dict "style" $opts.style "color" $opts.color "home" (not $article) "title" $title "description" $desc "icon" $opts.icon }}
+			{{ $image := partialCached "og/render.html" $card $card site.Title site.BaseURL }}
+			{{ $images = slice (dict "Image" $image "Permalink" $image.Permalink "RelPermalink" $image.RelPermalink) }}
+		{{ end }}
+	{{ else }}
+		{{ with or ($resources.GetMatch "*feature*") ($resources.GetMatch "{*cover*,*thumbnail*}") }}
+			{{ $images = slice (dict "Image" . "Permalink" .Permalink "RelPermalink" .RelPermalink) }}
+		{{ else }}
+			{{ with site.Params.images }}{{ $paths = first 1 . }}{{ end }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+{{ if and $paths (not (reflect.IsSlice $paths)) }}{{ $paths = slice $paths }}{{ end }}
+{{ range $paths }}
+	{{ if (urls.Parse .).Scheme }}
+		{{ $images = $images | append (dict "Permalink" . "RelPermalink" .) }}
+	{{ else }}
+		{{ with or ($resources.GetMatch .) (resources.GetMatch .) }}
+			{{ $images = $images | append (dict "Image" . "Permalink" .Permalink "RelPermalink" .RelPermalink) }}
+		{{ else }}
+			{{ $images = $images | append (dict "Permalink" (absURL .) "RelPermalink" (relURL .)) }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+{{ return $images }}

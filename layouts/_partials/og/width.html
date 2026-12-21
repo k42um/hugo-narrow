@@ -1,0 +1,6 @@
+{{/* Width in thousandths of an em. Full-width characters default to one em. */}}
+{{ $sum := 0 }}
+{{ range split .text "" }}
+	{{ $sum = add $sum (int (index $.widths . | default 1000)) $.track }}
+{{ end }}
+{{ return $sum }}

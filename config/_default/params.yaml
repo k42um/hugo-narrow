@@ -1,0 +1,7 @@
+# Use the site's mainSections unless ogImage.sections is explicitly set.
+ogImage:
+  enabled: true
+  style: frame
+  color: original
+  preferCover: false
+  icon: ""
