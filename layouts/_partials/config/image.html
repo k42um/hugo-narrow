@@ -26,7 +26,7 @@
 {{- end -}}
 
 {{/* `contentWidth` accepts rem, px, or a unitless number of pixels. */}}
-{{- $contentWidth := strings.TrimSpace (string (site.Params.contentWidth | default "56rem")) -}}
+{{- $contentWidth := strings.TrimSpace (string (site.Params.contentWidth | default "62rem")) -}}
 {{- $contentWidthPx := 0.0 -}}
 {{- if hasSuffix $contentWidth "rem" -}}
 	{{- $contentWidthPx = mul (float (strings.TrimSuffix "rem" $contentWidth)) 16 -}}

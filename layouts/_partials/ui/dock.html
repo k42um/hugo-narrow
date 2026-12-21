@@ -1,7 +1,5 @@
-{{/* Global dock: floating capsule on the right (wide landscape) or bottom. */}}
 {{- $tocConfig := partial "config/toc.html" . -}}
 {{- $tocEnabled := and $tocConfig.enabled (ne .TableOfContents `<nav id="TableOfContents"></nav>`) -}}
-{{- $commentsEnabled := .Store.Get "hasComments" | default false -}}
 {{- $searchEnabled := (partial "config/search.html" .).enabled -}}
 
 
@@ -10,7 +8,7 @@
 	role="toolbar"
 	aria-label="{{ T `ui.dockAriaLabel` }}"
 	aria-orientation="horizontal"
-	data-placement="bottom"
+	data-placement="top"
 >
 	<div class="dock-shell">
 		<a
@@ -36,6 +34,14 @@
 		>
 			{{ partial "features/icon.html" (dict "name" "menu" "size" "sm" "ariaLabel" "") }}
 		</button>
+
+		<div class="dock-links">
+			{{- range site.Menus.main -}}
+				{{- if not .HasChildren -}}
+					<a href="{{ .URL }}" class="dock-item" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
+				{{- end -}}
+			{{- end -}}
+		</div>
 
 		{{- if $searchEnabled }}
 			<button
@@ -64,25 +70,22 @@
 			</button>
 		{{- end -}}
 
-		{{- if $commentsEnabled }}
-			<span class="dock-divider" aria-hidden="true"></span>
-			<button
-				id="dock-comments"
-				type="button"
-				class="dock-item"
-				title="{{ T `ui.dockComments` }}"
-				aria-label="{{ T `ui.dockComments` }}"
-			>
-				{{ partial "features/icon.html" (dict "name" "message-circle" "size" "sm" "ariaLabel" "") }}
-			</button>
-		{{- end -}}
-
-
-		<span class="dock-divider" aria-hidden="true"></span>
-
-		{{ partial "ui/appearance-popover.html" . }}
-
-
+		<button
+			id="dock-comments"
+			type="button"
+			class="dock-item"
+			title="{{ T `ui.dockComments` }}"
+			aria-label="{{ T `ui.dockComments` }}"
+		>
+			{{ partial "features/icon.html" (dict "name" "message-circle" "size" "sm" "ariaLabel" "") }}
+		</button>
+		{{ if hugo.IsMultilingual }}
+			{{ partial "ui/language-options.html" . }}
+		{{ end }}
+		<button id="theme-toggle" type="button" class="dock-item" aria-label="{{ T `ui.themeDark` }}" title="{{ T `ui.themeMode` }}">
+			{{ partial "features/icon.html" (dict "name" "moon" "size" "sm" "class" "dark:hidden" "ariaLabel" "") }}
+			{{ partial "features/icon.html" (dict "name" "sun" "size" "sm" "class" "hidden dark:inline-flex" "ariaLabel" "") }}
+		</button>
 		<button
 			id="dock-top"
 			type="button"

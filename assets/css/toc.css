@@ -4,9 +4,9 @@
 .toc-panel {
   position: fixed;
   z-index: 60;
-  top: auto;
+  top: var(--dock-offset);
   right: 0.5rem;
-  bottom: calc(env(safe-area-inset-bottom) + var(--dock-size) + 1.5rem);
+  bottom: auto;
   left: 0.5rem;
   display: flex;
   max-height: min(60dvh, 28rem);
@@ -105,12 +105,10 @@ html[data-toc-pinned="true"] #toc-pin-off {
 /* Keep in sync with SIDE_DOCK_QUERY in assets/js/layout.js. */
 @media (min-aspect-ratio: 4/3) and (min-width: 75rem) {
   .toc-panel {
-    top: 1rem;
-    right: calc(env(safe-area-inset-right) + var(--dock-size) + 1.5rem);
-    bottom: auto;
+    right: calc(env(safe-area-inset-right) + 1rem);
     left: auto;
     width: 18rem;
-    max-height: calc(100dvh - 2rem);
+    max-height: calc(100dvh - var(--dock-offset) - 1rem);
     transform: translateX(6px);
   }
 

@@ -49,7 +49,7 @@ search:
 
 # The centered content column. Users can adjust it at runtime with the
 # appearance panel slider (40-90rem); the value is stored in localStorage.
-contentWidth: "56rem"
+contentWidth: "62rem"
 # Responsive image variants. Widths are derived from contentWidth, so no
 # per-image breakpoints are needed.
 image:

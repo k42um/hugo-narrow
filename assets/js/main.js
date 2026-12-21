@@ -5,11 +5,10 @@ import { initContextBar } from "./context-bar.js";
 import { initDock } from "./dock.js";
 import { initPopovers } from "./popovers.js";
 import { initTabs } from "./tabs.js";
-import { initViewportControls } from "./viewport.js";
 
 function boot() {
   initAppearance();
-  initViewportControls();
+
   initPopovers();
   initContextBar();
   initDock();
