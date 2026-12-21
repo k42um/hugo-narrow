@@ -33,7 +33,7 @@ author:
   avatar: "/images/avatar.svg"
   social:
     - name: "GitHub"
-      url: "https://github.com/username"
+      url: "https://github.com/k42um"
       icon: "github"
     - name: "X"
       url: "https://x.com/username"
@@ -88,10 +88,10 @@ comments:
   enabled: false
   provider: "giscus"
   giscus:
-    repo: "tom2almighty/hugo-narrow-giscus"
-    repoId: "R_kgDOO2gwLg"
+    repo: "k42um/hugo-narrow"
+    repoId: ""
     category: "General"
-    categoryId: "DIC_kwDOO2gwLs4CrEaf"
+    categoryId: ""
     mapping: "pathname"
     strict: "0"
     reactionsEnabled: "1"

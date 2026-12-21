@@ -1,73 +1,73 @@
 main:
-  - name: 文章
+  - name: 記事
     pageRef: /posts
     weight: 10
     params:
       icon: posts
 
-  - name: 归档
+  - name: アーカイブ
     pageRef: /archives
     weight: 20
     params:
       icon: archive
 
-  - name: 更多
+  - name: その他
     weight: 30
     params:
       icon: layers
 
-  - name: 标签
+  - name: カテゴリー
     weight: 1
-    pageRef: /tags
-    parent: 更多
-    params:
-      icon: tags
-
-  - name: 分类
-    weight: 2
     pageRef: /categories
-    parent: 更多
+    parent: その他
     params:
       icon: categories
 
-  - name: 系列
+  - name: タグ
+    weight: 2
+    pageRef: /tags
+    parent: その他
+    params:
+      icon: tags
+
+  - name: 連載
     weight: 3
     pageRef: /series
-    parent: 更多
+    parent: その他
     params:
       icon: bookmark
 
-  - name: 项目
+  - name: プロジェクト
     weight: 4
     pageRef: /projects
-    parent: 更多
+    parent: その他
     params:
       icon: projects
 
-  - name: 时间线
+  - name: タイムライン
     weight: 5
     pageRef: /timeline
-    parent: 更多
+    parent: その他
     params:
       icon: chart
 
-  - name: 关于
+  - name: このサイトについて
     weight: 6
     pageRef: /about
-    parent: 更多
+    parent: その他
     params:
       icon: about
 
-  - name: 简历
+  - name: 職務経歴書
     weight: 7
     pageRef: /resume
-    parent: 更多
+    parent: その他
     params:
       icon: file-text
 
-  - name: RSS 订阅
-    url: /index.xml
+  - name: RSSフィード
+    url: /ja/index.xml
     weight: 8
-    parent: 更多
+    parent: その他
     params:
       icon: rss

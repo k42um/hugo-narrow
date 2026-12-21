@@ -8,7 +8,7 @@ author:
   avatar: "/images/avatar.svg"
   social:
     - name: "GitHub"
-      url: "https://github.com/tom2almighty/hugo-narrow"
+      url: "https://github.com/k42um/hugo-narrow"
       icon: "github"
     - name: "X"
       url: "https://x.com/username"
