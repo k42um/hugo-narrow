@@ -24,7 +24,7 @@ pwa:
 
 # Site-wide broadcast announcement
 announcement:
-  enabled: true
+  enabled: false
   message: "Site Redesign! We've revamped the website with a new interface and smoother experience."
   type: "info" # info | warning | destructive
   dismissible: true
