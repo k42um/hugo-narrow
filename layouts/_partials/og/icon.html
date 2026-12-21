@@ -1,0 +1,19 @@
+{{ $icon := false }}
+{{ with .icon }}
+	{{ with resources.Get (strings.TrimPrefix "/" .) }}
+		{{ if and (eq .ResourceType "image") (in (slice "png" "jpeg" "webp") .MediaType.SubType) }}
+			{{ $icon = .Fill (printf "%dx%d Center" $.size $.size) }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+{{ if not $icon }}
+	{{ $key := cond (eq .color "original") .style .color }}
+	{{ $icon = resources.Get (printf "og/marks/%s.png" $key) }}
+	{{ $initial := upper (substr (strings.TrimSpace site.Title) 0 1) }}
+	{{ $fs := 124 }}
+	{{ $x := div (sub 180 (div (mul $fs (int (index .fonts.heading $initial | default 1000))) 1000)) 2 }}
+	{{ $glyph := partial "og/heading.html" (dict "text" $initial "size" $fs "fonts" .fonts "baseline" 135 "x" $x "track" 0 "color" "#ffffff") }}
+	{{ if $glyph }}{{ $icon = $icon.Filter $glyph }}{{ end }}
+	{{ $icon = $icon.Resize (printf "%dx" .size) }}
+{{ end }}
+{{ return $icon }}

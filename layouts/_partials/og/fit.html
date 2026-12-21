@@ -1,0 +1,36 @@
+{{/* Fit in a bounded number of lines. Balance titles and ellipsize at the minimum size. */}}
+{{ $text := strings.TrimSpace (replaceRE "\\s+" " " (.text | plainify | htmlUnescape)) }}
+{{ if gt (strings.RuneCount $text) 512 }}{{ $text = print (substr $text 0 511) "…" }}{{ end }}
+{{ $spec := merge . (dict "text" $text) }}
+{{ $lines := slice }}
+{{ $size := 0 }}
+{{ $limit := 0 }}
+{{ range .sizes }}
+	{{ $size = . }}
+	{{ $limit = div (mul $.width 990) $size }}
+	{{ $lines = partial "og/wrap.html" (merge $spec (dict "limit" $limit)) }}
+	{{ if le (len $lines) $.max }}{{ break }}{{ end }}
+{{ end }}
+{{ if gt (len $lines) .max }}
+	{{ $last := index $lines (sub .max 1) }}
+	{{ $lines = first (sub .max 1) $lines }}
+	{{ range seq (strings.RuneCount $last) }}
+		{{ $t := print (strings.TrimSpace (substr $last 0 (add (sub (strings.RuneCount $last) .) 1))) "…" }}
+		{{ if le (partial "og/width.html" (merge $spec (dict "text" $t))) $limit }}
+			{{ $lines = $lines | append $t }}
+			{{ break }}
+		{{ end }}
+	{{ end }}
+{{ else if and .balance (gt (len $lines) 1) }}
+	{{ $target := div (partial "og/width.html" $spec) (len $lines) }}
+	{{ range seq 0 250 4000 }}
+		{{ $tryLimit := add $target . }}
+		{{ if ge $tryLimit $limit }}{{ break }}{{ end }}
+		{{ $try := partial "og/wrap.html" (merge $spec (dict "limit" $tryLimit)) }}
+		{{ if eq (len $lines) (len $try) }}
+			{{ $lines = $try }}
+			{{ break }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+{{ return dict "lines" $lines "size" $size }}

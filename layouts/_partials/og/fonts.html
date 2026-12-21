@@ -1,0 +1,9 @@
+{{ $metrics := resources.Get "og/fonts/widths.json" | transform.Unmarshal }}
+{{ return dict
+	"inter" (resources.Get "og/fonts/inter.ttf")
+	"noto" (resources.Get "og/fonts/noto.ttf")
+	"biz" (resources.Get "og/fonts/biz.ttf")
+	"heading" (merge $metrics.noto $metrics.inter)
+	"latin" $metrics.inter
+	"body" $metrics.biz
+}}

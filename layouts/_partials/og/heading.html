@@ -1,0 +1,14 @@
+{{/* Position both typefaces on the same baseline. Inter and Noto Sans JP have different ascents. */}}
+{{ $advance := 0 }}
+{{ $filters := slice }}
+{{ range split .text "" }}
+	{{ $latin := isset $.fonts.latin . }}
+	{{ $font := cond $latin $.fonts.inter $.fonts.noto }}
+	{{ $y := sub $.baseline (div (mul $.size (cond $latin 969 1160)) 1000) }}
+	{{ $x := add $.x (div (mul $.size $advance) 1000) }}
+	{{ if ne . " " }}
+		{{ $filters = $filters | append (images.Text . (dict "font" $font "color" $.color "size" $.size "x" $x "y" $y)) }}
+	{{ end }}
+	{{ $advance = add $advance (int (index $.fonts.heading . | default 1000)) $.track }}
+{{ end }}
+{{ return $filters }}
