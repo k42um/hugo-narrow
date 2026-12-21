@@ -21,3 +21,5 @@ yarn.lock
 .codex
 .agents
 .playwright-cli/
+
+/design/
