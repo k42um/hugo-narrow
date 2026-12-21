@@ -5,7 +5,7 @@ This file provides guidance to coding agents working in this repository.
 ## What this repo is
 
 This is **Hugo Narrow**, a Hugo *theme* (not a site), built on Tailwind CSS 4 and Hugo
-Extended ≥ 0.165.0. There is no site at the repo root — the theme is developed and previewed
+≥ 0.169.0. There is no site at the repo root — the theme is developed and previewed
 against `exampleSite/`, which mounts the theme from its parent via `--themesDir=../..`. All
 theme code lives in `layouts/`, `assets/`, `i18n/`, `data/`, and `archetypes/`.
 
@@ -32,7 +32,7 @@ pnpm run format:write     # gotmplfmt -w layouts + biome format --write
 
 There is **no test suite**. CI (`.github/workflows/github-pages.yml`) builds `exampleSite` and
 deploys it to GitHub Pages on push to `main`; tags `v*` create a GitHub Release. The Hugo version
-is hardcoded per branch in the workflow (`0.168.0` on `main`, `0.165.0` on `v1`) so the two lines
+is hardcoded per branch in the workflow (`0.172.4` on `main`, `0.165.0` on `v1`) so the two lines
 can build independently. Release notes for a tag are read from
 `.github/release-notes/<tag>.md` when present.
 

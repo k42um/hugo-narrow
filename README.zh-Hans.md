@@ -18,7 +18,7 @@
 
 ## 开发环境
 
-- Hugo Extended 0.165.0 或更高版本
+- Hugo 0.169.0 或更高版本
 - Go 1.26 或更高版本（用于 `gotmplfmt`）
 - Node.js 18 或更高版本
 - pnpm 10

@@ -24,7 +24,7 @@ Hugo Narrow 是一个现代、简洁、极简的 Hugo 主题，基于 Tailwind C
 
 ## 技术栈
 
-- Hugo Extended
+- Hugo
 - Tailwind CSS 4.0
 - Glightbox
 - fjGallery

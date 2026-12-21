@@ -23,7 +23,7 @@ Hugo Narrow is a modern, clean, and minimal Hugo theme built with Tailwind CSS 4
 
 ## Technology Stack
 
-- Hugo Extended
+- Hugo
 - Tailwind CSS 4.0
 - Glightbox
 - fjGallery

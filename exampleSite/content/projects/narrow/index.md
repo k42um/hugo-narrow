@@ -30,7 +30,7 @@ Hugo Narrow is a modern, clean, and minimal Hugo theme designed for bloggers and
 
 This project leverages modern web technologies:
 
-- **Hugo Extended**: Static site generator with powerful templating
+- **Hugo**: Static site generator with powerful templating
 - **Tailwind CSS 4.0**: Utility-first CSS framework
 - **@tailwindcss/typography**: Beautiful typographic defaults
 - **GLightbox**: Elegant lightbox for images

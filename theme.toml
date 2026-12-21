@@ -30,7 +30,7 @@ features = [
   "math support",
   "Mermaid support"
 ]
-min_version = "0.165.0"
+min_version = "0.169.0"
 browser_support = [
   "Chrome >= 114",
   "Firefox >= 125",
@@ -51,8 +51,7 @@ description = "CSS framework"
 
 
 [hugo]
-min = "0.165.0"
-extended = true
+min = "0.169.0"
 
 [theme_features]
 responsive = true
@@ -68,4 +67,3 @@ diagrams = true
 [build_requirements]
 node = ">=18.0.0"
 npm = ">=8.0.0"
-hugo_extended = true

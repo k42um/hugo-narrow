@@ -22,7 +22,7 @@
 	content="{{- with .Description -}}
 {{ . | plainify | truncate 160 `...` }}
 {{- else -}}
-{{- with .Params.summary -}}
+{{- with .RawSummary -}}
 {{ . | plainify | truncate 160 `...` }}
 {{- else -}}
 {{- if or .IsPage .IsSection -}}

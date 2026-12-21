@@ -17,7 +17,7 @@ A reading-first Hugo theme with an adaptive dock, a breadcrumb context bar, Shad
 
 ## Development environment
 
-- Hugo Extended 0.165.0 or newer
+- Hugo 0.169.0 or newer
 - Go 1.26 or newer (for `gotmplfmt`)
 - Node.js 18 or newer
 - pnpm 10

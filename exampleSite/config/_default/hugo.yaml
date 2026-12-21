@@ -74,5 +74,4 @@ outputFormats:
 
 module:
   hugoVersion:
-    extended: true
-    min: 0.165.0
+    min: 0.169.0
