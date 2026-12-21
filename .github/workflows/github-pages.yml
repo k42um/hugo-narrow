@@ -25,7 +25,7 @@ concurrency:
 
 env:
   # Keep the Hugo version in this branch's workflow so v1 and v2 can build independently.
-  HUGO_VERSION: "0.168.0"
+  HUGO_VERSION: "0.172.4"
 
 jobs:
   build:
@@ -45,7 +45,6 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: ${{ env.HUGO_VERSION }}
-          extended: true
 
       - name: Build site
         run: |

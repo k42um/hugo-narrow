@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HUGO_VERSION: "0.168.0"
+  HUGO_VERSION: "0.172.4"
 
 jobs:
   verify:
@@ -74,7 +74,6 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: ${{ env.HUGO_VERSION }}
-          extended: true
 
       - name: Build site
-        run: hugo --source=exampleSite --themesDir=../.. --minify
+        run: hugo --source=exampleSite --themesDir=../.. --minify --panicOnWarning

@@ -7,7 +7,7 @@
 {{- $page := .page -}}
 {{- $meta := .meta | default "" -}}
 {{- $showContent := .showContent | default false -}}
-{{- $description := $page.Description | default ($page.Params.summary | default "") -}}
+{{- $description := $page.Description | default ($page.RawSummary | default "") -}}
 
 
 <header class="border-border mb-8 border-b pb-6">

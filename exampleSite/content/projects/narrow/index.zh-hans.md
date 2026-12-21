@@ -30,7 +30,7 @@ Hugo Narrow 是一个现代、简洁、极简的 Hugo 主题，专为重视简�
 
 本项目利用现代 Web 技术：
 
-- **Hugo Extended**：具有强大模板功能的静态站点生成器
+- **Hugo**：具有强大模板功能的静态站点生成器
 - **Tailwind CSS 4.0**：实用优先的 CSS 框架
 - **@tailwindcss/typography**：优美的排版默认样式
 - **GLightbox**：优雅的图片灯箱

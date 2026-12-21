@@ -23,10 +23,10 @@
 {{- if not $compact -}}
 	{{- if eq $variant "series" -}}
 		{{- $summary = $page.Description | default "" -}}
-	{{- else if $page.Params.summary -}}
-		{{- $summary = $page.Params.summary | plainify -}}
-	{{- else if $page.Params.description -}}
-		{{- $summary = $page.Params.description | plainify -}}
+	{{- else if $page.RawSummary -}}
+		{{- $summary = $page.RawSummary | plainify -}}
+	{{- else if $page.Description -}}
+		{{- $summary = $page.Description | plainify -}}
 	{{- else -}}
 		{{- $summary = $page.Summary | plainify | truncate 140 -}}
 	{{- end -}}
