@@ -63,6 +63,8 @@ The same article in all six styles, each using its `original` palette.
 
 Override a page in front matter with `ogImage: {style: wave, color: mint}` or turn generation off with `ogImage: false`.
 
+Article cards use `description` first, then Hugo’s `summary` (including automatic summaries). If both are empty, the description is omitted.
+
 Cards fit up to three title lines and two description lines. The bundled fonts cover Japanese and Latin text. Some emoji and other scripts may lack glyphs.
 
 ## License
