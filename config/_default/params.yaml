@@ -1,3 +1,7 @@
+# Set the site color scheme at build time. Visitors can still switch light/dark modes.
+# Options: default, claude, bumblebee, emerald, nord, sunset, abyss, dracula, amethyst, slate, x, minimal.
+colorScheme: "default"
+
 # Use the site's mainSections unless ogImage.sections is explicitly set.
 ogImage:
   enabled: true

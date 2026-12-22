@@ -15,8 +15,6 @@ links:
     url: "https://github.com/k42um"
     icon: "https://github.com/fluidicon.png"
     description: "Projects by k42um"
-  
-
 ---
 
 Hugo Narrow is a modern, clean, and minimal Hugo theme built with Tailwind CSS 4.0. It's designed as a blog theme with extensive customization options including multiple color schemes, dark mode support, and responsive design.
@@ -25,9 +23,7 @@ Hugo Narrow is a modern, clean, and minimal Hugo theme built with Tailwind CSS 4
 
 - Hugo
 - Tailwind CSS 4.0
-- Glightbox
-- fjGallery
-- Macy.js
-- gumshoe
-- ...
-
+- smart-gallery
+- MiniSearch
+- KaTeX
+- Mermaid

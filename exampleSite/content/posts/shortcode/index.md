@@ -41,7 +41,7 @@ Display SVG icons from the theme's icon library:
 ```markdown
 {{</* icon name="heart" */>}}
 {{</* icon name="github" size="lg" */>}}
-{{</* icon name="sun" class="text-primary" */>}}
+{{</* icon name="sun" size="xl" class="text-primary" */>}}
 ```
 
 **Example:**
@@ -49,7 +49,7 @@ Display SVG icons from the theme's icon library:
 
 **Parameters:**
 
-- name: Icon name (required) - Check assets/icons/ for available icons or place custom icons in this directory, or place the custom icon in this directory
+- name: Icon name (required) - Check assets/icons/ for available icons or add your own icons there
 - size: xs, sm, md, lg, xl, 2xl (default: md)
 - class: Custom CSS class, which can be used to change colors
 
@@ -67,28 +67,28 @@ Create styled buttons with theme colors:
 
 {{< button text="Primary Button" url="#" />}}{{< button text="Secondary Button" url="#" variant="secondary" />}}{{< button text="Outline Button" url="#" variant="outline" />}}
 {{< button text="Small Size" url="#" size="sm" />}}{{< button text="Medium Size" url="#" size="md" />}}{{< button text="Large Size" url="#" size="lg" />}}
-{{< button text="With Icon" url="#" icon="github" />}}{{< button text="External Link" url="<https://github.com>" icon="external-link" target="_self" />}}
+{{< button text="With Icon" url="#" icon="github" />}}{{< button text="External Link" url="https://github.com" icon="external-link" target="_self" />}}
 
 **Parameters:**
 
 - text: Button text (required, or use inner content)
-- url: Link address (required)
+- url: Link address (optional)
 - variant: primary, secondary, outline (default: primary)
 - size: sm, md, lg (default: md)
 - icon: Theme icon name
-- target: _blank,_self (default: _blank)
-- rel: Link relationship (noopener noreferrer is automatically added when _blank is used)
+- target: `_blank`, `_self` (default: `_self`)
+- rel: Link relationship (noopener noreferrer is added when `_blank` is used without `rel`)
 
 ### Link Card
 
 Display a link card with a website icon:
 
 ```markdown
-{{</* link title="Google" description="The world largest search engine." url="https://google.com" icon="https://google.com/favicon.ico" */>}}
+{{</* link title="Google" description="The world’s largest search engine." url="https://google.com" icon="https://google.com/favicon.ico" */>}}
 ```
 
 **Examples:**
-{{< link title="Google" description="The world largest search engine." url="https://google.com" icon="https://google.com/favicon.ico" >}}
+{{< link title="Google" description="The world’s largest search engine." url="https://google.com" icon="https://google.com/favicon.ico" >}}
 
 ### Bilibili
 

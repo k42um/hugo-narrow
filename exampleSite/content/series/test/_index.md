@@ -1,5 +1,5 @@
 ---
 title: "Test"
-description: "A curated series of posts demonstrating the features and capabilities of the Hugo Narrow theme, from shortcodes to markdown syntax."
+description: "Learn how to organize a series, use shortcodes, and customize site colors and social previews."
 cover: "images/01.avif"
 ---

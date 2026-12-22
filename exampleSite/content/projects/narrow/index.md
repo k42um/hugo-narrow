@@ -18,12 +18,12 @@ Hugo Narrow is a modern, clean, and minimal Hugo theme designed for bloggers and
 
 ## Key Features
 
-- **Multiple Color Schemes**: Choose from 11+ pre-designed color themes
+- **Multiple Color Schemes**: [Compare all 12 schemes in light and dark modes]({{< relref "/posts/color-schemes" >}})
 - **Dark Mode Support**: Automatic dark mode with smooth transitions
 - **Responsive Design**: Perfect display on all devices
 - **Fast Performance**: Optimized for speed and SEO
-- **Rich Content Support**: Enhanced Markdown, code highlighting, math equations
-- **Multilingual**: Support for 13+ languages
+- **Rich Content Support**: [Extended Markdown]({{< relref "/projects/markdown-test" >}}), code highlighting, math equations
+- **Multilingual**: Interface translations for 12 languages
 - **Modern UI Components**: Search, TOC, comments, analytics integration
 
 ## Technologies Used
@@ -33,22 +33,13 @@ This project leverages modern web technologies:
 - **Hugo**: Static site generator with powerful templating
 - **Tailwind CSS 4.0**: Utility-first CSS framework
 - **@tailwindcss/typography**: Beautiful typographic defaults
-- **GLightbox**: Elegant lightbox for images
+- **smart-gallery**: Image galleries and lightbox
 - **Mermaid**: Diagram and flowchart support
 - **KaTeX**: Fast math typesetting
 
 ## Design Philosophy
 
 The theme follows a "content-first" philosophy, ensuring that your writing takes center stage. Every design decision prioritizes readability and user experience.
-
-### Color System
-
-The theme includes carefully crafted color schemes:
-- Default, Claude, Bumblebee, Emerald
-- Nord, Sunset, Abyss, Dracula
-- Amethyst, Slate, Twitter
-
-Each theme is designed to work perfectly in both light and dark modes.
 
 ## Development Journey
 

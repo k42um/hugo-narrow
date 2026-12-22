@@ -50,7 +50,7 @@ markup:
           enable: true
         superscript:
           enable: true   
-      strikethrough: true 
+      strikethrough: false # extras.delete handles ~~text~~ and leaves ~text~ for subscripts.
   highlight:
     codeFences: true
     guessSyntax: false

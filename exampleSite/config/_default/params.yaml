@@ -72,7 +72,8 @@ grainSize: 25
 toc:
   enabled: true # Enable the dock-driven table of contents
 
-# Built-in color schemes live in data/themes.yaml; this picks the default.
+# Set the site color scheme at build time. Visitors can still switch light/dark modes.
+# Options: default, claude, bumblebee, emerald, nord, sunset, abyss, dracula, amethyst, slate, x, minimal.
 colorScheme: "default"
 
 # Home page configuration

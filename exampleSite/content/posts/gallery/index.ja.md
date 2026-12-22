@@ -2,7 +2,7 @@
 title: "画像ギャラリー"
 date: 2024-01-16T22:30:00+08:00
 draft: false
-description: "単独の画像と複数の写真を並べたギャラリーの表示例です。"
+description: "単独の画像と、Markdown で写真を並べて行の幅をそろえたギャラリーの表示例です。"
 tags: ["gallery"]
 categories: ["gallery"]
 cover: bundle.avif
@@ -25,6 +25,6 @@ justified_gallery:
 ![https://unsplash.com/@thesaboo](images/03.avif "撮影：Sascha Bosshard")
 ![https://unsplash.com/@yusufevli](images/04.avif "撮影：Yusuf Evli")
 ![https://unsplash.com/@flovayn](images/05.avif "撮影：Jay Mantri")
-![https://unsplash.com/@flovayn](images/06.avif "撮影： Florian van Duyn")
+![https://unsplash.com/@flovayn](images/06.avif "撮影：Florian van Duyn")
 ![https://unsplash.com/@juanster](images/07.avif "撮影：Juan Davila")
 ![https://unsplash.com/@davidmarcu](images/08.avif "撮影：David Marcu")
