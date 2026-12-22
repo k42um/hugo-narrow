@@ -6,7 +6,7 @@ description: "Hugo Narrow で使えるショートコードの一覧と使い方
 tags: ["shortcode"]
 categories: ["shortcode"]
 series: ["Test"]
-series_order: 3
+series_order: 4
 ---
 
 Hugo Narrow で使えるショートコードを、記述例とともに紹介します。

@@ -3,7 +3,7 @@ title: "Social preview images"
 date: 2026-12-21
 summary: "Compare six Open Graph and X card styles and customize previews for your site or individual pages."
 series: ["Test"]
-series_order: 5
+series_order: 6
 ---
 
 Hugo automatically generates 1200 × 630 PNGs for Open Graph and X cards. Override the [theme defaults](https://github.com/k42um/hugo-narrow/blob/main/config/_default/params.yaml) in your site’s `config/_default/params.yaml` to customize the cards.
