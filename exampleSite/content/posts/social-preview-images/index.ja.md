@@ -3,7 +3,7 @@ title: "SNS共有用の画像（OGP）"
 date: 2026-12-21
 summary: "Open Graph と X カード用の画像を自動生成し、サイト全体や記事ごとにデザインを設定します。"
 series: ["Test"]
-series_order: 6
+series_order: 7
 ---
 
 Hugo のビルド時に、Open Graph と X カード用の画像（1200 × 630 px、PNG）を自動生成します。[テーマの初期設定](https://github.com/k42um/hugo-narrow/blob/main/config/_default/params.yaml)は、サイトの `config/_default/params.yaml` で上書きできます。

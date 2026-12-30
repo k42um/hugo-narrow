@@ -2,109 +2,168 @@
 title: "ショートコードの使い方"
 date: 2025-12-26
 draft: false
-description: "Hugo Narrow で使えるショートコードの一覧と使い方を紹介します。"
+description: "アイコン、ボタン、リンクカード、タブの書き方と表示例を紹介します。"
 tags: ["shortcode"]
 categories: ["shortcode"]
 series: ["Test"]
 series_order: 4
 ---
 
-Hugo Narrow で使えるショートコードを、記述例とともに紹介します。
+ショートコードは、Markdown の本文に部品を挿入するための Hugo の記法です。各例の「書き方」をコピーして、記事の表示したい位置に貼り付けてください。
 
-## Hugo 標準のショートコード
+## アイコン
 
-Hugo には[標準のショートコード](https://gohugo.io/shortcodes/)が用意されています。仕様は予告なく変わることがあるため、詳しい使い方は公式ドキュメントを参照してください。
-
-標準のショートコードには次のものがあります。
-
-- Details
-- Figure
-- Gist
-- Highlight
-- Instagram
-- Param
-- QR
-- Ref
-- Relref
-- Vimeo
-- X
-- YouTube
-
----
-
-## テーマ独自のショートコード
-
-### アイコン
-
-テーマのアイコンライブラリから SVG アイコンを表示します。
+**書き方**
 
 ```markdown
-{{</* icon name="heart" */>}}
-{{</* icon name="github" size="lg" */>}}
-{{</* icon name="sun" size="xl" class="text-primary" */>}}
+{{</* icon name="heart" */>}} {{</* icon name="github" size="lg" */>}} {{</* icon name="sun" size="xl" class="text-primary" */>}}
 ```
 
-**表示例**
+**表示結果**
 
 {{< icon name="heart" >}} {{< icon name="github" size="lg" >}} {{< icon name="sun" size="xl" class="text-primary" >}}
 
 **パラメーター**
 
-- `name` はアイコン名です（必須）。`assets/icons/` で一覧を確認できます。独自のアイコンもここに置きます。
-- `size` は `xs`、`sm`、`md`（既定）、`lg`、`xl`、`2xl` から選びます。
-- `class` に CSS クラスを指定すると、色などを変更できます。
+| 項目 | 使い方 |
+| --- | --- |
+| `name` | [アイコン一覧](https://github.com/k42um/hugo-narrow/tree/main/assets/icons)からファイル名の `.svg` を除いて指定します。 |
+| `size` | 下の6種類から選びます。既定値は `md` です。 |
+| `class` | `text-primary` などの CSS クラスで色や見た目を変えます。 |
 
-### ボタン
+| `xs` | `sm` | `md` | `lg` | `xl` | `2xl` |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| {{< icon name="heart" size="xs" >}} | {{< icon name="heart" size="sm" >}} | {{< icon name="heart" size="md" >}} | {{< icon name="heart" size="lg" >}} | {{< icon name="heart" size="xl" >}} | {{< icon name="heart" size="2xl" >}} |
 
-テーマの配色に合わせたボタンを作成します。
+## ボタン
+
+### デザイン
+
+**書き方**
 
 ```markdown
-{{</* button text="詳しく見る" url="/about" */>}}
-{{</* button text="GitHub" url="https://github.com" icon="github" target="_self" */>}}
-{{</* button text="ダウンロード" url="/download" variant="outline" size="lg" */>}}
+{{</* button text="primary" variant="primary" /*/>}}
+{{</* button text="secondary" variant="secondary" /*/>}}
+{{</* button text="outline" variant="outline" /*/>}}
 ```
 
-**表示例**
+**表示結果**
 
-{{< button text="メイン" url="#" />}}{{< button text="サブ" url="#" variant="secondary" />}}{{< button text="枠線" url="#" variant="outline" />}}
+{{< button text="primary" variant="primary" />}}
+{{< button text="secondary" variant="secondary" />}}
+{{< button text="outline" variant="outline" />}}
 
-{{< button text="小" url="#" size="sm" />}}{{< button text="中" url="#" size="md" />}}{{< button text="大" url="#" size="lg" />}}
+### サイズ
 
-{{< button text="アイコン付き" url="#" icon="github" />}}{{< button text="外部リンク" url="https://github.com" icon="external-link" target="_self" />}}
+**書き方**
+
+```markdown
+{{</* button text="sm" size="sm" /*/>}}
+{{</* button text="md" size="md" /*/>}}
+{{</* button text="lg" size="lg" /*/>}}
+```
+
+**表示結果**
+
+{{< button text="sm" size="sm" />}}
+{{< button text="md" size="md" />}}
+{{< button text="lg" size="lg" />}}
+
+### アイコン付き
+
+**書き方**
+
+```markdown
+{{</* button text="GitHub" url="https://github.com/k42um/hugo-narrow" icon="github" target="_blank" /*/>}}
+```
+
+**表示結果**
+
+{{< button text="GitHub" url="https://github.com/k42um/hugo-narrow" icon="github" target="_blank" />}}
 
 **パラメーター**
 
-- `text` はボタンの表示名です。開始タグと終了タグの間に本文を書く場合は省略できます。
-- `url` にリンク先を指定します（任意）。
-- `variant` は `primary`（既定）、`secondary`、`outline` から選びます。
-- `size` は `sm`、`md`（既定）、`lg` から選びます。
-- `icon` にテーマのアイコン名を指定します。
-- `target` は同じタブで開く `_self`（既定）と、新しいタブで開く `_blank` から選びます。
-- `rel` はリンク先との関係を表します。`_blank` で `rel` を省略した場合は `noopener noreferrer` が自動的に追加されます。
+| 項目 | 使い方 |
+| --- | --- |
+| `text` | ボタンの表示名です。開始タグと終了タグの間に書くこともできます。 |
+| `url` | リンク先です。省略すると、上のデザインやサイズの例のようにクリックしても移動しません。 |
+| `variant` | `primary`（既定）、`secondary`、`outline` または `#2563eb` のような背景色を指定します。 |
+| `size` | `sm`、`md`（既定）、`lg` から選びます。 |
+| `icon` | 表示名の左に置くアイコンの名前です。 |
+| `target` | `_self`（既定）は同じタブ、`_blank` は新しいタブで開きます。 |
+| `rel` | `target="_blank"` のときのリンク先との関係です。省略時は `noopener noreferrer` です。 |
 
-### リンクカード
+## リンクカード
 
-サイトのアイコンを添えたリンクカードを表示します。
-
-```markdown
-{{</* link title="Google" description="世界最大の検索エンジンです。" url="https://google.com" icon="https://google.com/favicon.ico" */>}}
-```
-
-**表示例**
-
-{{< link title="Google" description="世界最大の検索エンジンです。" url="https://google.com" icon="https://google.com/favicon.ico" >}}
-
-### Bilibili
-
-Bilibili の動画を埋め込みます。
+**書き方**
 
 ```markdown
-{{</* bilibili BV_ID */>}}
-{{</* bilibili AV_ID PART_NUMBER */>}}
+{{</* link title="Hugo Narrow"
+    url="https://github.com/k42um/hugo-narrow"
+    description="テーマのソースコードと導入手順"
+    icon="github" */>}}
 ```
 
-### Tencent Video
+**表示結果**
 
-```markdown
-{{</* tencent VIDEO_ID */>}}
+{{< link title="Hugo Narrow"
+    url="https://github.com/k42um/hugo-narrow"
+    description="テーマのソースコードと導入手順"
+    icon="github" >}}
+
+**パラメーター**
+
+| 項目 | 使い方 |
+| --- | --- |
+| `title` | カードの見出しです。 |
+| `url` | 新しいタブで開くリンク先です。 |
+| `description` | 見出しの下に表示する説明文です。 |
+| `icon` | テーマのアイコン名、画像のパス、または画像の URL を指定します。 |
+| `group` | 複数のカードをまとめて表示する場合は、`title` と `url` の代わりに `data/links.yaml` のグループ名を指定します。 |
+
+## タブ
+
+`tabs` で全体を囲み、切り替えたい内容ごとに `tab` を一つずつ書きます。各タブの中では Markdown を使えます。
+
+**書き方**
+
+````markdown
+{{</* tabs */>}}
+{{</* tab label="プレビュー" */>}}
+```sh
+hugo server
 ```
+{{</* /tab */>}}
+{{</* tab label="ビルド" */>}}
+```sh
+hugo
+```
+{{</* /tab */>}}
+{{</* /tabs */>}}
+````
+
+**表示結果**
+
+{{< tabs >}}
+{{< tab label="プレビュー" >}}
+```sh
+hugo server
+```
+{{< /tab >}}
+{{< tab label="ビルド" >}}
+```sh
+hugo
+```
+{{< /tab >}}
+{{< /tabs >}}
+
+**パラメーター**
+
+| 項目 | 使い方 |
+| --- | --- |
+| `label` | タブの表示名です。`label` と `lang` を両方省略すると、`Tab 1`、`Tab 2` のように連番になります。 |
+| `lang` | `label` がないときに言語名を大文字で表示します。例えば `lang="html"` なら `HTML` になります。 |
+
+## Hugo 標準のショートコード
+
+動画の埋め込みなど、Hugo 標準の機能は[公式ドキュメント](https://gohugo.io/shortcodes/)をご覧ください。

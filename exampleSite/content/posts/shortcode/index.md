@@ -2,105 +2,168 @@
 title: "Shortcodes"
 date: 2025-12-26
 draft: false
-description: "A complete guide to all available shortcodes for the Hugo Narrow theme"
+description: "Compare the syntax and rendered examples for icons, buttons, link cards, and tabs."
 tags: ["shortcode"]
 categories: ["shortcode"]
 series: ["Test"]
 series_order: 4
 ---
 
-This page demonstrates all available shortcodes in the Hugo Narrow theme.
+Hugo shortcodes insert components into Markdown. Copy a snippet from any example and paste it where you want the component to appear in your post.
 
-## Hugo Built-in Shortcodes
+## Icons
 
-Hugo provides several [built-in shortcodes](https://gohugo.io/shortcodes/). The content of these shortcodes is subject to change without notice, so you can visit the official page for detailed usage instructions.
-
-The built-in shortcodes include:
-
-- Details
-- Figure
-- Gist
-- Highlight
-- Instagram
-- Param
-- QR
-- Ref
-- Relref
-- Vimeo
-- X
-- YouTube
-
----
-
-## Theme Custom Shortcodes
-
-### Icon
-
-Display SVG icons from the theme's icon library:
+**Syntax**
 
 ```markdown
-{{</* icon name="heart" */>}}
-{{</* icon name="github" size="lg" */>}}
-{{</* icon name="sun" size="xl" class="text-primary" */>}}
+{{</* icon name="heart" */>}} {{</* icon name="github" size="lg" */>}} {{</* icon name="sun" size="xl" class="text-primary" */>}}
 ```
 
-**Example:**
+**Result**
+
 {{< icon name="heart" >}} {{< icon name="github" size="lg" >}} {{< icon name="sun" size="xl" class="text-primary" >}}
 
-**Parameters:**
+**Parameters**
 
-- name: Icon name (required) - Check assets/icons/ for available icons or add your own icons there
-- size: xs, sm, md, lg, xl, 2xl (default: md)
-- class: Custom CSS class, which can be used to change colors
+| Field | Usage |
+| --- | --- |
+| `name` | Choose a file from the [icon list](https://github.com/k42um/hugo-narrow/tree/main/assets/icons) and omit `.svg`. |
+| `size` | Choose one of the six sizes below. Defaults to `md`. |
+| `class` | Apply a CSS class such as `text-primary` to change the appearance. |
 
-### Button
+| `xs` | `sm` | `md` | `lg` | `xl` | `2xl` |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| {{< icon name="heart" size="xs" >}} | {{< icon name="heart" size="sm" >}} | {{< icon name="heart" size="md" >}} | {{< icon name="heart" size="lg" >}} | {{< icon name="heart" size="xl" >}} | {{< icon name="heart" size="2xl" >}} |
 
-Create styled buttons with theme colors:
+## Buttons
 
-```markdown
-{{</* button text="Learn More" url="/about" */>}}
-{{</* button text="GitHub" url="https://github.com" icon="github" target="_self" */>}}
-{{</* button text="Download" url="/download" variant="outline" size="lg" */>}}
-```
+### Styles
 
-**Example:**
-
-{{< button text="Primary Button" url="#" />}}{{< button text="Secondary Button" url="#" variant="secondary" />}}{{< button text="Outline Button" url="#" variant="outline" />}}
-{{< button text="Small Size" url="#" size="sm" />}}{{< button text="Medium Size" url="#" size="md" />}}{{< button text="Large Size" url="#" size="lg" />}}
-{{< button text="With Icon" url="#" icon="github" />}}{{< button text="External Link" url="https://github.com" icon="external-link" target="_self" />}}
-
-**Parameters:**
-
-- text: Button text (required, or use inner content)
-- url: Link address (optional)
-- variant: primary, secondary, outline (default: primary)
-- size: sm, md, lg (default: md)
-- icon: Theme icon name
-- target: `_blank`, `_self` (default: `_self`)
-- rel: Link relationship (noopener noreferrer is added when `_blank` is used without `rel`)
-
-### Link Card
-
-Display a link card with a website icon:
+**Syntax**
 
 ```markdown
-{{</* link title="Google" description="The world’s largest search engine." url="https://google.com" icon="https://google.com/favicon.ico" */>}}
+{{</* button text="primary" variant="primary" /*/>}}
+{{</* button text="secondary" variant="secondary" /*/>}}
+{{</* button text="outline" variant="outline" /*/>}}
 ```
 
-**Examples:**
-{{< link title="Google" description="The world’s largest search engine." url="https://google.com" icon="https://google.com/favicon.ico" >}}
+**Result**
 
-### Bilibili
+{{< button text="primary" variant="primary" />}}
+{{< button text="secondary" variant="secondary" />}}
+{{< button text="outline" variant="outline" />}}
 
-Embed Bilibili videos:
+### Sizes
+
+**Syntax**
 
 ```markdown
-{{</* bilibili BV_ID */>}}
-{{</* bilibili AV_ID PART_NUMBER */>}}
+{{</* button text="sm" size="sm" /*/>}}
+{{</* button text="md" size="md" /*/>}}
+{{</* button text="lg" size="lg" /*/>}}
 ```
 
-### Tencent Video
+**Result**
+
+{{< button text="sm" size="sm" />}}
+{{< button text="md" size="md" />}}
+{{< button text="lg" size="lg" />}}
+
+### With an icon
+
+**Syntax**
 
 ```markdown
-{{</* tencent VIDEO_ID */>}}
+{{</* button text="GitHub" url="https://github.com/k42um/hugo-narrow" icon="github" target="_blank" /*/>}}
 ```
+
+**Result**
+
+{{< button text="GitHub" url="https://github.com/k42um/hugo-narrow" icon="github" target="_blank" />}}
+
+**Parameters**
+
+| Field | Usage |
+| --- | --- |
+| `text` | The button label. You can also put it between opening and closing tags. |
+| `url` | The destination. The style and size examples omit it, so clicking them does not navigate. |
+| `variant` | Use `primary` (default), `secondary`, `outline`, or a background color such as `#2563eb`. |
+| `size` | Choose `sm`, `md` (default), or `lg`. |
+| `icon` | The icon to the left of the label. |
+| `target` | Use `_self` (default) for the current tab or `_blank` for a new tab. |
+| `rel` | The link relationship for `target="_blank"`. Defaults to `noopener noreferrer`. |
+
+## Link cards
+
+**Syntax**
+
+```markdown
+{{</* link title="Hugo Narrow"
+    url="https://github.com/k42um/hugo-narrow"
+    description="Theme source code and setup instructions"
+    icon="github" */>}}
+```
+
+**Result**
+
+{{< link title="Hugo Narrow"
+    url="https://github.com/k42um/hugo-narrow"
+    description="Theme source code and setup instructions"
+    icon="github" >}}
+
+**Parameters**
+
+| Field | Usage |
+| --- | --- |
+| `title` | The card heading. |
+| `url` | The destination, which opens in a new tab. |
+| `description` | The text below the heading. |
+| `icon` | Use a theme icon name, an image path, or an image URL. |
+| `group` | To display several cards, use a group name from `data/links.yaml` in place of `title` and `url`. |
+
+## Tabs
+
+Wrap the group in `tabs` and add one `tab` for each panel. Each panel accepts Markdown.
+
+**Syntax**
+
+````markdown
+{{</* tabs */>}}
+{{</* tab label="Preview" */>}}
+```sh
+hugo server
+```
+{{</* /tab */>}}
+{{</* tab label="Build" */>}}
+```sh
+hugo
+```
+{{</* /tab */>}}
+{{</* /tabs */>}}
+````
+
+**Result**
+
+{{< tabs >}}
+{{< tab label="Preview" >}}
+```sh
+hugo server
+```
+{{< /tab >}}
+{{< tab label="Build" >}}
+```sh
+hugo
+```
+{{< /tab >}}
+{{< /tabs >}}
+
+**Parameters**
+
+| Field | Usage |
+| --- | --- |
+| `label` | The tab name. Omit both `label` and `lang` for numbered labels such as `Tab 1` and `Tab 2`. |
+| `lang` | When `label` is absent, the tab shows the language in capital letters. For example, `lang="html"` produces `HTML`. |
+
+## Built-in Hugo shortcodes
+
+See the [Hugo documentation](https://gohugo.io/shortcodes/) for built-in shortcodes such as video embeds.

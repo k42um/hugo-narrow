@@ -3,7 +3,7 @@ title: "Change the site color scheme"
 date: 2026-12-22
 summary: "Compare 12 color schemes in light and dark modes and set the scheme for your site."
 series: ["Test"]
-series_order: 5
+series_order: 6
 ---
 
 The default color scheme is `default`. To use `nord`, set the following value in your site’s `config/_default/params.yaml` and rebuild. Visitors can still switch between light and dark modes.

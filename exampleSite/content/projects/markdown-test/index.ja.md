@@ -269,61 +269,7 @@ const asyncFunction = async () => {
 
 ## タブ
 
-`tabs` と `tab` ショートコードを使うと、Markdown で書いた内容をタブで切り替えられます。
-
-**書き方**
-
-````markdown
-{{</* tabs */>}}
-{{</* tab label="概要" */>}}
-各タブには通常の段落、`npm run dev` のようなインラインコード、強調した文字を入れられます。
-
-- 共有メモ
-- セットアップのチェックリスト
-- 任意の Markdown ブロック
-{{</* /tab */>}}
-{{</* tab label="コード" */>}}
-```javascript {filename=fetch-user.js}
-async function fetchUser(id) {
-  const response = await fetch(`/api/users/${id}`);
-  if (!response.ok) throw new Error("ユーザーが見つかりません");
-  return response.json();
-}
-```
-{{</* /tab */>}}
-{{</* tab label="結果" */>}}
-> タブにはさまざまな内容を入れられます。
->
-> 各タブで文章、コードブロック、リスト、引用、画像を組み合わせられます。
-{{</* /tab */>}}
-{{</* /tabs */>}}
-````
-
-**表示結果**
-
-{{< tabs >}}
-{{< tab label="概要" >}}
-各タブには通常の段落、`npm run dev` のようなインラインコード、強調した文字を入れられます。
-
-- 共有メモ
-- セットアップのチェックリスト
-- 任意の Markdown ブロック
-{{< /tab >}}
-{{< tab label="コード" >}}
-```javascript {filename=fetch-user.js}
-async function fetchUser(id) {
-  const response = await fetch(`/api/users/${id}`);
-  if (!response.ok) throw new Error("ユーザーが見つかりません");
-  return response.json();
-}
-```
-{{< /tab >}}
-{{< tab label="結果" >}}
-> タブにはさまざまな内容を入れられます。
->
-> 各タブで文章、コードブロック、リスト、引用、画像を組み合わせられます。
-{{< /tab >}}
-{{< /tabs >}}
+[タブの書き方と操作できる表示例]({{< relref "/posts/shortcode" >}}#タブ)は「ショートコードの使い方」で紹介しています。
 
 ## 表
 

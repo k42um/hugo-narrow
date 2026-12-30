@@ -3,7 +3,7 @@ title: "サイトの配色を変更する"
 date: 2026-12-22
 summary: "12種類の配色をライトモードとダークモードで比較し、サイトの配色を設定します。"
 series: ["Test"]
-series_order: 5
+series_order: 6
 ---
 
 配色の初期値は `default` です。例えば `nord` に変更するには、サイトの `config/_default/params.yaml` で次のように設定して再ビルドします。閲覧者は引き続きライト・ダークモードを切り替えられます。

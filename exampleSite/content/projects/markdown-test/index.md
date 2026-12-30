@@ -269,61 +269,7 @@ const asyncFunction = async () => {
 
 ## Tabs
 
-Use the `tabs` and `tab` shortcodes to switch between arbitrary Markdown content.
-
-**Markdown**
-
-````markdown
-{{</* tabs */>}}
-{{</* tab label="Overview" */>}}
-This panel can contain normal paragraphs, inline code like `npm run dev`, and emphasis.
-
-- Shared notes
-- Setup checklist
-- Any Markdown block
-{{</* /tab */>}}
-{{</* tab label="Code" */>}}
-```javascript {filename=fetch-user.js}
-async function fetchUser(id) {
-  const response = await fetch(`/api/users/${id}`);
-  if (!response.ok) throw new Error("User not found");
-  return response.json();
-}
-```
-{{</* /tab */>}}
-{{</* tab label="Result" */>}}
-> The tab shortcode is content-agnostic.
->
-> You can mix prose, code blocks, lists, quotes, or images in each panel.
-{{</* /tab */>}}
-{{</* /tabs */>}}
-````
-
-**Result**
-
-{{< tabs >}}
-{{< tab label="Overview" >}}
-This panel can contain normal paragraphs, inline code like `npm run dev`, and emphasis.
-
-- Shared notes
-- Setup checklist
-- Any Markdown block
-{{< /tab >}}
-{{< tab label="Code" >}}
-```javascript {filename=fetch-user.js}
-async function fetchUser(id) {
-  const response = await fetch(`/api/users/${id}`);
-  if (!response.ok) throw new Error("User not found");
-  return response.json();
-}
-```
-{{< /tab >}}
-{{< tab label="Result" >}}
-> The tab shortcode is content-agnostic.
->
-> You can mix prose, code blocks, lists, quotes, or images in each panel.
-{{< /tab >}}
-{{< /tabs >}}
+See [Tabs in the shortcode guide]({{< relref "/posts/shortcode" >}}#tabs) for the syntax and an interactive example.
 
 ## Tables
 
